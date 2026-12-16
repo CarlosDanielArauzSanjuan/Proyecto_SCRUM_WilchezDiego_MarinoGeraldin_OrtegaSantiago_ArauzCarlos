@@ -101,10 +101,59 @@ def asignar_mecanico():
     print("Mecánico:", mecanico)
 
 
+def actualizar_estado():
+    ordenes = cargar_datos(ARCHIVO_ORDENES)
+
+    print("\n--- ACTUALIZAR ESTADO DE REPARACIÓN ---")
+
+    id_orden = input("Ingrese el ID de la orden de servicio: ").strip()
+
+    orden_encontrada = None
+
+    for orden in ordenes:
+        if orden["id_orden"] == id_orden:
+            orden_encontrada = orden
+            break
+
+    if orden_encontrada is None:
+        print("Error: no existe una orden con ese ID.")
+        return
+
+    print("\nEstados disponibles:")
+    print("1. Recibida")
+    print("2. En reparación")
+    print("3. Pendiente de repuestos")
+    print("4. Reparada")
+    print("5. Entregada")
+
+    opcion = input("Seleccione el nuevo estado: ").strip()
+
+    estados = {
+        "1": "Recibida",
+        "2": "En reparación",
+        "3": "Pendiente de repuestos",
+        "4": "Reparada",
+        "5": "Entregada"
+    }
+
+    if opcion not in estados:
+        print("Error: opción no válida.")
+        return
+
+    orden_encontrada["estado"] = estados[opcion]
+
+    guardar_ordenes(ordenes)
+
+    print("\nEstado actualizado correctamente.")
+    print("Orden:", id_orden)
+    print("Nuevo estado:", orden_encontrada["estado"])
+
+
 if __name__ == "__main__":
     print("\n--- SISTEMA MOTORÁPIDO ---")
     print("1. Crear orden de servicio")
     print("2. Asignar mecánico")
+    print("3. Actualizar estado de reparación")
 
     opcion = input("Seleccione una opción: ").strip()
 
@@ -112,5 +161,7 @@ if __name__ == "__main__":
         crear_orden_servicio()
     elif opcion == "2":
         asignar_mecanico()
+    elif opcion == "3":
+        actualizar_estado()
     else:
         print("Opción no válida.")
