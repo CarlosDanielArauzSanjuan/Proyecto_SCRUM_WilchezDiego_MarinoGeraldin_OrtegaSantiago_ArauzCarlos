@@ -1,6 +1,7 @@
 
 import json
 import os
+import re
 
 CARPETA_DATOS = os.path.join(os.path.dirname(__file__), "datos")
 ARCHIVO_CLIENTES = os.path.join(CARPETA_DATOS, "clientes.json")
@@ -8,6 +9,8 @@ ARCHIVO_MOTOS = os.path.join(CARPETA_DATOS, "motos.json")
 
 
 def cargar_datos(archivo):
+    os.makedirs(CARPETA_DATOS, exist_ok=True)
+
     if not os.path.exists(archivo):
         with open(archivo, "w", encoding="utf-8") as archivo_json:
             json.dump([], archivo_json)
@@ -19,6 +22,11 @@ def cargar_datos(archivo):
 def guardar_motos(motos):
     with open(ARCHIVO_MOTOS, "w", encoding="utf-8") as archivo:
         json.dump(motos, archivo, indent=4, ensure_ascii=False)
+
+
+def validar_placa(placa):
+    patron = r"^[A-Z]{3}[0-9]{2}[A-Z]$"
+    return re.fullmatch(patron, placa) is not None
 
 
 def registrar_motocicleta():
@@ -41,11 +49,16 @@ def registrar_motocicleta():
         return
 
     placa = input("Placa de la motocicleta: ").strip().upper()
+
+    if not validar_placa(placa):
+        print("Error: la placa debe tener el formato ABC12D.")
+        return
+
     marca = input("Marca: ").strip()
     modelo = input("Modelo: ").strip()
     kilometraje = input("Kilometraje: ").strip()
 
-    if not placa or not marca or not modelo or not kilometraje:
+    if not marca or not modelo or not kilometraje:
         print("Error: todos los campos son obligatorios.")
         return
 
@@ -67,6 +80,9 @@ def registrar_motocicleta():
     print("\nMotocicleta registrada correctamente.")
     print("Propietario:", cliente_encontrado["nombre"])
     print("Placa:", placa)
+    print("Marca:", marca)
+    print("Modelo:", modelo)
+    print("Kilometraje:", kilometraje)
 
 
 if __name__ == "__main__":
