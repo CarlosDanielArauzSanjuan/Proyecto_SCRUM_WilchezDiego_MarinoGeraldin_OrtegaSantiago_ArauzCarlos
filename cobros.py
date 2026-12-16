@@ -68,5 +68,28 @@ def registrar_repuesto():
     print("Orden:", orden["id_orden"])
     print("Costo del repuesto:", dinero(cantidad * precio))
 
+def registrar_mano_obra():
+    ordenes = cargar_datos(ARCHIVO_ORDENES)
+
+    print("\n--- REGISTRAR MANO DE OBRA ---")
+
+    orden = pedir_orden(ordenes)
+    if orden is None:
+        return
+
+    valor = pedir_numero("valor de la mano de obra: ")
+    if valor is None:
+        return
+    if valor < 0:
+        print("Error: la mano de obra no puede ser negativa")
+        return
+
+    orden["mano_obra"] = valor
+    guardar_ordenes(ordenes)
+
+    print("\nMano de obra registrada correctamente.")
+    print("Orden:", orden["id_orden"])
+    print("Valor:", dinero(valor))
+
 
 
