@@ -435,15 +435,15 @@ Revisé la historia y me parece que está bien planteada. Se entiende qué funci
 Resultado de la revisión: Conforme en general, pero queda pendiente aclarar la identificación de los usuarios.
 
  ###  EVIDENCIAS FOTOGRÁFICAS
- 
+
 ## Evidencia 1. Creación de la reunión
 
-![Creación de la reunión](../../Imágenes/evidencias/evidencia%20de%20la%20creacion%20de%20la%20reunion%20en%20mit.png)
+![Creación de la reunión](evidencias%20fotograficas/evidencia%20de%20la%20creacion%20de%20la%20reunion%20en%20mit.png.png)
 
 ## Evidencia 2. Comentarios en Kanban
 
-![Comentarios Kanban](../../Imágenes/evidencias/evidencia-comentarios-kanban.png%20(2))
+![Comentarios Kanban](evidencias%20fotograficas/evidencia-comentarios-kanban.png%20%282%29.jpeg)
 
 ## Evidencia 3. Comentarios en Kanban
 
-![Comentarios Kanban](../../Imágenes/evidencias/evidencia-comentarios-kanban.png
+![Comentarios Kanban](evidencias%20fotograficas/evidencia-comentarios-kanban.png.jpeg)
