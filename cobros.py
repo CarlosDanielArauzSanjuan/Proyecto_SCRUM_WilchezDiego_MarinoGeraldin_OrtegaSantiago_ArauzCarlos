@@ -92,4 +92,32 @@ def registrar_mano_obra():
     print("Valor:", dinero(valor))
 
 
+def imprimir_cobro(orden):
+    print(f"\nOrden {orden['id_orden']} | Placa {orden['placa']}")
+
+    if "mano_obra" in orden:
+        print("mano de obra:",dinero(orden["mano_obra"]))
+    else:
+        print("mano de obra sin registrar")
+
+    for r in orden.get("repuestos", []):
+        costo = r["cantidad"] * r["precio_unitario"]
+        print(f"  {r['nombre']}: {r['cantidad']} x "
+            f"{dinero(r['precio_unitario'])} = {dinero(costo)}")
+
+    print("  TOTAL:", dinero(calcular_total(orden)))
+
+def mostrar_total():
+    ordenes = cargar_datos(ARCHIVO_ORDENES)
+
+    print("\n--- TOTAL DEL SERVICIO ---")
+
+    orden = pedir_orden(ordenes)
+    if orden is None:
+        return
+
+    imprimir_cobro(orden)
+
+
+
 
