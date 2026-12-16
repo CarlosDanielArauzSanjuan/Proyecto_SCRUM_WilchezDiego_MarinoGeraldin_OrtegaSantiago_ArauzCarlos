@@ -61,11 +61,56 @@ def crear_orden_servicio():
     guardar_ordenes(ordenes)
 
     print("\nOrden de servicio creada correctamente.")
+    print("ID de la orden:", nueva_orden["id_orden"])
     print("Placa:", placa)
     print("Motivo:", motivo)
     print("Fecha de ingreso:", nueva_orden["fecha_ingreso"])
     print("Estado:", nueva_orden["estado"])
 
 
+def asignar_mecanico():
+    ordenes = cargar_datos(ARCHIVO_ORDENES)
+
+    print("\n--- ASIGNAR MECÁNICO ---")
+
+    id_orden = input("Ingrese el ID de la orden de servicio: ").strip()
+
+    orden_encontrada = None
+
+    for orden in ordenes:
+        if orden["id_orden"] == id_orden:
+            orden_encontrada = orden
+            break
+
+    if orden_encontrada is None:
+        print("Error: no existe una orden con ese ID.")
+        return
+
+    mecanico = input("Ingrese el nombre del mecánico: ").strip()
+
+    if not mecanico:
+        print("Error: debe ingresar el nombre del mecánico.")
+        return
+
+    orden_encontrada["mecanico"] = mecanico
+
+    guardar_ordenes(ordenes)
+
+    print("\nMecánico asignado correctamente.")
+    print("Orden:", id_orden)
+    print("Mecánico:", mecanico)
+
+
 if __name__ == "__main__":
-    crear_orden_servicio()
+    print("\n--- SISTEMA MOTORÁPIDO ---")
+    print("1. Crear orden de servicio")
+    print("2. Asignar mecánico")
+
+    opcion = input("Seleccione una opción: ").strip()
+
+    if opcion == "1":
+        crear_orden_servicio()
+    elif opcion == "2":
+        asignar_mecanico()
+    else:
+        print("Opción no válida.")
