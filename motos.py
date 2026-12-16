@@ -53,6 +53,10 @@ def registrar_motocicleta():
     if not validar_placa(placa):
         print("Error: la placa debe tener el formato ABC12D.")
         return
+    for moto in motos:
+        if moto["placa"] == placa:
+            print("Error: ya existe una motocicleta registrada con esa placa.")
+            return
 
     marca = input("Marca: ").strip()
     modelo = input("Modelo: ").strip()
