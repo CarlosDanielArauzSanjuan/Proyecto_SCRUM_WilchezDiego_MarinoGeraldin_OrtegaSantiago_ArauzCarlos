@@ -438,11 +438,11 @@ Resultado de la revisión: Conforme en general, pero queda pendiente aclarar la 
 
 ## Evidencia 1. Creación de la reunión
 
-![Creación de la reunión](evidencias%20fotogr%C3%A1ficas/evidencia de la creacion de la reunion en mit.png.png)
+![Creación de la reunión](evidencia de la creacion de la reunion en mit.png.png)
 
 ## Evidencia 2. Comentarios en Kanban
 
-![Comentarios Kanban](evidencias%20fotogr%C3%A1ficas/evidencia-comentarios-kanban.png.jpeg)
+![Comentarios Kanban](evidencia-comentarios-kanban.png.jpeg)
 
 ## Evidencia 3. Comentarios en Kanban
-![Comentarios Kanban](evidencias%20fotogr%C3%A1ficas/evidencia-comentarios-kanban.png (2).jpeg)
+![Comentarios Kanban](evidencia-comentarios-kanban.png (2).jpeg)
