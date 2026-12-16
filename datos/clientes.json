@@ -3,5 +3,10 @@
         "nombre": "santiago ortega salazar",
         "cedula": "1005210150",
         "celular": "3157894845"
+    },
+    {
+        "nombre": "prueba1",
+        "cedula": "1111111111",
+        "celular": "1234567899"
     }
 ]
