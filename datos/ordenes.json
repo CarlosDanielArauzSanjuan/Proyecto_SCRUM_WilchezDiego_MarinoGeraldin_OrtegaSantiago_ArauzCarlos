@@ -1,0 +1,9 @@
+[
+    {
+        "id_orden": "20261215223234753868",
+        "placa": "ABC12D",
+        "motivo": "cambio de aceite",
+        "fecha_ingreso": "2026-12-15",
+        "estado": "Recibida"
+    }
+]
