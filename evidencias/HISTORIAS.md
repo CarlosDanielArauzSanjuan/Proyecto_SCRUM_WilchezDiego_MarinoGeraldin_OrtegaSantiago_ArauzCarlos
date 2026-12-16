@@ -319,3 +319,117 @@ Estimación: 3 puntos.
 Estado: Nueva solicitud posterior al Sprint 1.
 Planificación propuesta: Sprint 2, pendiente de aprobación.
 
+### COMENTARIOS A LAS HISTORIAS 
+
+El día 16 de diciembre de 2026, se revisó el tablero Kanban del proyecto MotoRápido en GitHub Projects, donde mis compañeros registraron y organizaron las diferentes actividades necesarias para el desarrollo y seguimiento del proyecto.
+
+- Revisión del Product Owner – RF02 Registrar motocicletas
+
+Revisé la historia RF02 y me parece que está bien planteada. Se entiende qué información se debe guardar de la motocicleta y cómo se debe asociar con un cliente. También están claros los criterios para evitar errores al momento del registro.
+
+Resultado de la revisión: Conforme. Puede continuar con el desarrollo.
+
+- Revisión del Product Owner – RF01 Registrar clientes
+
+Revisé la historia de usuario RF01 y me parece que está bien planteada. Se entiende lo que se necesita hacer, la información que se debe registrar está clara y los criterios de aceptación están completos.
+
+Resultado de la revisión: Conforme. Puede continuar con el desarrollo.
+
+- Revisión del Product Owner – RF14 Identificar motocicletas atrasadas
+
+Revisé la historia y me parece que está bien definida. Se entiende que el sistema debe identificar las motocicletas que llevan más de tres días en el taller y que todavía no están listas. También están claros los datos que debe mostrar para hacerles seguimiento.
+
+Resultado de la revisión: Conforme. Puede continuar con el desarrollo.
+
+- Revisión del Product Owner – RF03 Validar formato de placas
+
+Revisé la historia y me parece que está bien. Se entiende que el sistema debe revisar que las placas de las motos estén escritas correctamente, siguiendo el formato colombiano. También está claro que debe avisar si una placa está mal escrita antes de guardarla.
+
+Resultado de la revisión: Conforme. La historia está clara y puede continuar con el desarrollo.
+
+
+- Revisión del Product Owner – RF08 Consultar motocicleta por placa
+
+Revisé la historia y me parece que está bien. Se entiende que el trabajador debe poder buscar una moto escribiendo su placa y ver en qué estado se encuentra. También está claro que, si la placa no aparece, el sistema debe avisar y no cambiar ningún dato.
+
+Resultado de la revisión: Conforme. La historia está clara y puede continuar con el desarrollo.
+
+- Revisión del Product Owner – RF07 Actualizar estado de reparación
+
+Revisé la historia y me parece que está bien. Se entiende que el mecánico debe poder cambiar el estado de las motos que tiene asignadas, según el avance del trabajo. También está claro que el sistema debe guardar los cambios y avisar si ocurre algún error.
+
+Resultado de la revisión: Conforme. La historia está clara y puede continuar con el desarrollo.
+
+- Revisión del Product Owner – RF06 Asignar mecánico
+
+Revisé la historia y me parece que está bien. Se entiende que Laura debe poder escoger a uno de los tres mecánicos para que se encargue de una moto. También está claro que el sistema debe guardar quién quedó a cargo y no permitir asignaciones a órdenes que no existen.
+
+Resultado de la revisión: Conforme. La historia está clara y puede continuar con el desarrollo.
+
+- Revisión del Product Owner – RF04 Evitar placas duplicadas
+
+Revisé la historia y me parece que está bien. Se entiende que el sistema debe revisar si una placa ya está registrada antes de guardar una moto nueva. Si la placa ya existe, debe avisar y no permitir que se registre otra vez.
+
+Resultado de la revisión: Conforme. La historia está clara y puede continuar con el desarrollo.
+
+- Revisión del Product Owner – RF09 Consultar historial de servicios
+
+Revisé la historia y me parece que está bien. Se entiende que el trabajador debe poder buscar una moto y mirar qué arreglos o trabajos le han hecho antes, en qué fechas y por qué la llevaron al taller. También está claro que el sistema debe avisar si la moto no tiene servicios registrados.
+
+Resultado de la revisión: Conforme. Todo está claro y puede continuar con el desarrollo.
+
+-  Revisión del Product Owner – RF10 Registrar repuestos utilizados
+
+Revisé la historia y me parece que está bien. Se entiende que el mecánico debe anotar qué repuestos utilizó en la reparación, cuántos usó y cuánto costaron. Así se puede saber cuánto se gastó en los repuestos y sumarlo al valor total del servicio.
+
+Resultado de la revisión: Conforme. La historia está clara y puede continuar con el desarrollo.
+
+- Revisión del Product Owner – RF16 Mostrar celular del cliente al quedar lista
+
+Revisé la historia y me parece que está bien. Se entiende que, cuando una moto esté lista, el trabajador debe poder ver el celular del cliente para avisarle que ya puede pasar a recogerla. También queda claro que el número no debe mostrarse como aviso de moto lista si todavía está en otro estado.
+
+Como esta historia está programada para el Sprint 2, puede quedar pendiente para ese sprint.
+
+Resultado de la revisión: Conforme. La historia está clara y puede continuar su seguimiento para el Sprint 2.
+
+- Revisión del Product Owner – RF03 Validar formato de placas
+
+Revisé la historia y me parece que está bien. Se entiende que el sistema debe revisar que las placas de las motos estén escritas correctamente, siguiendo el formato indicado: tres letras, dos números y una letra al final. También queda claro que debe avisar si una placa está mal escrita antes de guardar la moto.
+
+Resultado de la revisión: Conforme. La historia está clara y puede continuar con el desarrollo.
+
+-  Revisión del Product Owner – RF05 Crear órdenes de servicio
+
+Revisé la historia RF05 y me parece que está bien. Se entiende que Laura debe poder crear una orden cuando llega una motocicleta al taller, guardando el motivo por el que ingresa y la fecha. También están claros los requisitos para que la orden quede relacionada con una moto registrada y no se guarde si faltan datos.
+
+Resultado de la revisión: Conforme. Puede continuar con el desarrollo.
+
+### NOTA IMPORTANTE 
+
+Durante la revisión de las historias de usuario, se encontraron algunos aspectos que podían mejorarse. Por esta razón, dejé comentarios y sugerencias en GitHub para que mis compañeros pudieran tenerlos en cuenta y realizar los ajustes necesarios antes o durante el desarrollo.
+
+A continuación, se presentan las historias que tuvieron observaciones y las recomendaciones realizadas en cada una.
+
+- Revisión del Product Owner – RF13 Generar reportes diarios
+
+Revisé la historia y me parece que está clara en cuanto a las motos que se recibieron y se entregaron. Pero creo que hace falta agregar que el reporte también debe mostrar cuánto dinero se facturó en total durante el día, no solamente cuántas órdenes se facturaron.
+
+Resultado de la revisión: Necesita ese pequeño ajuste antes de aprobarla.
+
+- Revisión del Product Owner – RF12 Calcular valor total del servicio
+
+Revisé la historia y me parece que está bien planteada. Se entiende que el sistema debe sumar el costo de los repuestos y la mano de obra para saber cuánto debe pagar el cliente. Solo sería bueno aclarar que el total debe actualizarse si se agregan o cambian los valores de la orden.
+
+Resultado de la revisión: Conforme, con esa aclaración para tener en cuenta durante el desarrollo.
+
+- Revisión del Product Owner – RF11 Registrar mano de obra
+
+Revisé la historia y me parece que está bien planteada. Se entiende que el mecánico debe registrar qué trabajo realizó y cuánto cuesta. Solo sería bueno aclarar que ese valor debe quedar guardado en la orden correspondiente para que después se pueda incluir en el total que debe pagar el cliente.
+
+Resultado de la revisión: Conforme, con esa aclaración para tener en cuenta durante el desarrollo.
+
+- Revisión del Product Owner – RF15 Manejar usuarios y permisos
+
+Revisé la historia y me parece que está bien planteada. Se entiende qué funciones puede realizar cada persona según su cargo. Sin embargo, sería bueno aclarar cómo se va a identificar a cada usuario dentro del programa para que los permisos funcionen correctamente.
+
+Resultado de la revisión: Conforme en general, pero queda pendiente aclarar la identificación de los usuarios.
