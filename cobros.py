@@ -118,6 +118,24 @@ def mostrar_total():
 
     imprimir_cobro(orden)
 
+def consultar_cobros():
+    ordenes = cargar_datos(ARCHIVO_ORDENES)
+
+    print("\n--- COBROS DE LAS ÓRDENES ---")
+
+    con_cobro = [orden for orden in ordenes if tiene_cobro(orden)]
+
+    if not con_cobro:
+        print("No hay cobros registrados.")
+        return
+
+    for orden in con_cobro:
+        imprimir_cobro(orden)
+
+
+if __name__ == "__main__":
+    consultar_cobros()
+
 
 
 
