@@ -11,7 +11,7 @@
 
 ## Entrega y enlaces principales
 
-- **Video público de sustentación en YouTube:** `[Pegar aquí el enlace cuando el video esté publicado]`
+- **Video público de sustentación en YouTube:** `[https://youtu.be/UijhNcmUXIY]`
 - **Tablero Kanban:** [Kanban MotoRápido en GitHub Projects](https://github.com/users/CarlosDanielArauzSanjuan/projects/2/views/1)
 - **Documentación completa de historias, funcionalidades y criterios:** [documentacion/FUNCIONALIDADES.md](documentacion/FUNCIONALIDADES.md)
 - **Documentación y tarjetas planificadas para el Sprint 2:** [documentacion/FUNCIONALIDADES_SPRINT2.md](documentacion/FUNCIONALIDADES_SPRINT2.md)
@@ -60,6 +60,6 @@ La solicitud de mostrar el celular del cliente cuando la motocicleta esté lista
 
 ## Transcripción del video
 
-> Pegar aquí la transcripción completa cuando el video esté grabado y publicado. Incluir el minuto y el nombre de quien habla en cada intervención. La transcripción debe coincidir con el video.
+La transcripción revisada, organizada con marcas de tiempo y hablantes, está en [documentacion/TRANSCRIPCION_VIDEO.md](documentacion/TRANSCRIPCION_VIDEO.md).
 
 
