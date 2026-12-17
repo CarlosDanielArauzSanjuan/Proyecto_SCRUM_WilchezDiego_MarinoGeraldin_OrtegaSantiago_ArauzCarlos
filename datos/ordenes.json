@@ -1,0 +1,17 @@
+[
+    {
+        "id_orden": "20261215223234753868",
+        "placa": "ABC12D",
+        "motivo": "cambio de aceite",
+        "fecha_ingreso": "2026-12-15",
+        "estado": "En reparación",
+        "mecanico": "cristian"
+    },
+    {
+        "id_orden": "20261215224325455474",
+        "placa": "ABC12D",
+        "motivo": "cambio de llantas",
+        "fecha_ingreso": "2026-12-15",
+        "estado": "Recibida"
+    }
+]

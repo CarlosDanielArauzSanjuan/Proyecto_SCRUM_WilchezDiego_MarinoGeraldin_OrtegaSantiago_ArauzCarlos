@@ -1,0 +1,16 @@
+[
+    {
+        "placa": "ABC12D",
+        "marca": "SUSUKI",
+        "modelo": "GIXXER 250",
+        "kilometraje": 10000,
+        "cedula_propietario": "1005210150"
+    },
+    {
+        "placa": "EFG12H",
+        "marca": "YAMAHA",
+        "modelo": "FZ 150",
+        "kilometraje": 40000,
+        "cedula_propietario": "1111111111"
+    }
+]
