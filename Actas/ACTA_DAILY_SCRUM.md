@@ -36,6 +36,3 @@ Se registran por separado en [Registro de impedimentos del Daily Scrum](REGISTRO
 - Revisar el documento de comentarios de Geraldin en su rama e integrarlo según el flujo de trabajo del equipo.
 - Presentar el incremento integrado a Geraldin para su aprobación como entregable para el cliente.
 
----
-
-**Nota:** Acta elaborada con la información comunicada por el equipo.

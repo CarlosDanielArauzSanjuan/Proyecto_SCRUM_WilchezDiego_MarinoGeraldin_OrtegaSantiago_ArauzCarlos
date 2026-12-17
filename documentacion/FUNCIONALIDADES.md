@@ -1,226 +1,212 @@
 # Requisitos funcionales — MotoRápido
 
-Este documento organiza las funcionalidades RF01–RF16 y la entrevista a Don Hernán. Las prioridades y la planificación por sprint deben ser confirmadas por Geraldin como Product Owner junto con el equipo; Los roles nombrados son usuarios del taller, no integrantes del equipo Scrum.
+Este documento recoge las historias de usuario, funcionalidades, criterios de aceptación y restricciones de las tarjetas RF01–RF16 del Kanban. Se mantiene el contenido alineado con las tarjetas del proyecto.
 
 ## Épica 1 — Registro de clientes, motocicletas y órdenes
 
-### RF01 — Registrar clientes · Pendiente de priorizar · Laura
-**Historia:** Como Laura, quiero registrar los datos de los clientes, para mantener organizada su información y relacionarla con sus motocicletas.
+### RF01 — Registrar clientes
+**Historia:** Como Laura, quiero registrar nombre, cédula y celular de los clientes, para relacionarlos con sus motocicletas.
 
-**Funcionalidad:** Guardar nombre, cédula y celular de cada cliente.
+**Funcionalidad:** Guardar los datos del cliente.
 
 **Criterios de aceptación:**
 - Solicita nombre, cédula y celular.
-- No guarda el cliente si falta un dato obligatorio.
-- No permite registrar dos clientes con la misma cédula.
-- Confirma cuando el registro se realiza correctamente e informa claramente si los datos no son válidos.
-- Conserva el registro al cerrar y abrir nuevamente el programa.
+- No guarda campos obligatorios incompletos.
+- No permite cédulas duplicadas.
+- Confirma el registro o informa claramente el error.
+- Conserva los datos al reiniciar (JSON).
 
-**Restricciones:** Uso desde consola; almacenamiento persistente en JSON y funcionamiento sin internet.
+**Restricciones:** Python, consola, JSON y funcionamiento sin internet.
 
-### RF02 — Registrar motocicletas · Pendiente de priorizar · Laura
-**Historia:** Como Laura, quiero registrar las motocicletas de los clientes, para identificar los vehículos que ingresan al taller.
+### RF02 — Registrar motocicletas
+**Historia:** Como Laura, quiero registrar placa, marca, modelo y kilometraje de cada motocicleta y asociarla a un cliente, para identificar las motos que ingresan al taller.
 
-**Funcionalidad:** Guardar placa, marca, modelo y kilometraje de llegada, asociando la motocicleta con un cliente registrado.
-
-**Criterios de aceptación:**
-- Solicita placa, marca, modelo y kilometraje.
-- Permite relacionar la moto con un cliente previamente registrado.
-- No guarda datos obligatorios incompletos.
-- Rechaza kilometrajes que no sean numéricos o sean menores que cero.
-- Confirma el registro y conserva la información al reiniciar el programa.
-
-**Restricciones:** Uso desde consola; almacenamiento en JSON y funcionamiento sin internet.
-
-### RF03 — Validar formato de placas · Pendiente de priorizar · Laura
-**Historia:** Como Laura, quiero que el sistema valide el formato de la placa, para evitar registros incorrectos de motocicletas.
-
-**Funcionalidad:** Comprobar que la placa tenga el formato indicado en el proyecto: tres letras, dos números y una letra final, por ejemplo ABC12D.
+**Funcionalidad:** Guardar los datos de la motocicleta vinculados a un cliente existente.
 
 **Criterios de aceptación:**
-- Acepta placas con tres letras, dos números y una letra final.
-- Rechaza placas con longitud, caracteres u orden diferentes.
-- Informa claramente cuando el formato es inválido.
-- Valida la placa antes de guardar la motocicleta.
+- Solicita placa, marca, modelo y kilometraje de llegada.
+- Permite seleccionar un cliente previamente registrado.
+- Rechaza datos obligatorios incompletos.
+- El kilometraje debe ser numérico y mayor o igual a cero.
+- Confirma el registro y conserva los datos al reiniciar.
 
-**Restricciones:** Aplicar el formato de ejemplo especificado en el enunciado.
+**Restricciones:** Python, consola, JSON y funcionamiento sin internet.
 
-### RF04 — Evitar placas duplicadas · Pendiente de priorizar · Laura
-**Historia:** Como Laura, quiero que el sistema impida registrar una placa ya existente, para evitar duplicar motocicletas.
+### RF03 — Validar formato de placas
+**Historia:** Como Laura, quiero que el sistema valide el formato de las placas, para evitar registros incorrectos de motocicletas.
 
-**Funcionalidad:** Comparar la nueva placa con las motocicletas guardadas antes de registrarla.
-
-**Criterios de aceptación:**
-- No guarda una motocicleta cuya placa ya esté registrada.
-- Informa claramente que la placa ya existe.
-- Permite guardar una placa válida que no esté registrada.
-
-**Restricciones:** La comprobación se realiza sobre los datos persistidos.
-
-### RF05 — Crear órdenes de servicio · Pendiente de priorizar · Laura
-**Historia:** Como Laura, quiero crear órdenes de servicio para las motocicletas que ingresan, para dejar registrado el motivo de reparación o mantenimiento.
-
-**Funcionalidad:** Crear una orden relacionada con una motocicleta, con el motivo de ingreso y la fecha de entrada.
+**Funcionalidad:** Comprobar el formato de placa indicado: tres letras, dos números y una letra final (ABC12D).
 
 **Criterios de aceptación:**
-- Permite seleccionar una motocicleta previamente registrada.
-- Registra el motivo y la fecha de entrada.
-- Inicia la orden con estado “Recibida”.
-- No permite crear la orden para una motocicleta inexistente.
-- Conserva la orden al cerrar y abrir el programa.
+- Acepta tres letras, dos números y una letra final.
+- Rechaza caracteres, longitudes u orden incorrectos.
+- Informa claramente si el formato es inválido.
+- Valida antes de guardar la moto.
 
-**Restricciones:** Uso desde consola; almacenamiento en JSON.
+**Restricciones:** Usar el formato especificado en el enunciado.
 
-### RF06 — Asignar mecánico a una orden · Pendiente de priorizar · Laura
-**Historia:** Como Laura, quiero asignar cada motocicleta a uno de los tres mecánicos, para saber quién se encarga de su servicio.
+### RF04 — Evitar placas duplicadas
+**Historia:** Como Laura, quiero impedir el registro de una placa ya guardada, para evitar motocicletas duplicadas.
 
-**Funcionalidad:** Asociar una orden o motocicleta con uno de los tres mecánicos del taller.
+**Funcionalidad:** Comparar la nueva placa con las placas de motocicletas existentes antes de guardarla.
+
+**Criterios de aceptación:**
+- Rechaza una placa que ya esté registrada.
+- Informa claramente que la placa existe.
+- Permite registrar una placa válida que no esté duplicada.
+
+**Restricciones:** Verificar contra los datos guardados en JSON.
+
+### RF05 — Crear órdenes de servicio
+**Historia:** Como Laura, quiero registrar cada motocicleta que ingresa al taller y el motivo de atención, para iniciar su servicio.
+
+**Funcionalidad:** Crear una orden vinculada con una moto registrada e indicar el motivo y la fecha de ingreso.
+
+**Criterios de aceptación:**
+- Guarda la orden asociada a una motocicleta existente.
+- Conserva motivo y fecha.
+- Confirma el registro.
+- Rechaza datos obligatorios incompletos.
+
+**Restricciones:** Los datos se almacenan en archivos JSON y la aplicación funciona desde consola, sin internet.
+
+### RF06 — Asignar mecánico
+**Historia:** Como Laura, quiero asignar cada motocicleta a uno de los tres mecánicos, para distribuir el trabajo del taller.
+
+**Funcionalidad:** Asociar una orden de servicio con el mecánico elegido.
 
 **Criterios de aceptación:**
 - Permite seleccionar uno de los tres mecánicos.
-- La asignación queda asociada a la orden o motocicleta correcta.
-- Informa si no se ha seleccionado un mecánico válido.
-- Conserva la asignación al reiniciar el programa.
+- Guarda y muestra la asignación.
+- No asigna órdenes inexistentes.
 
-**Restricciones:** Los nombres o identificadores de los mecánicos deben definirse por el equipo si son necesarios para el sistema.
+**Restricciones:** Los datos se almacenan en JSON; uso desde consola y sin internet.
 
-## Épica 2 — Seguimiento de reparaciones
+## Épica 2 — Seguimiento y consulta de reparaciones
 
-### RF07 — Actualizar estado de reparación · Pendiente de priorizar · Mecánico
-**Historia:** Como mecánico, quiero actualizar el estado de las motocicletas que tengo asignadas, para informar el avance del servicio.
+### RF07 — Actualizar estado de reparación
+**Historia:** Como mecánico, quiero actualizar el estado de una motocicleta asignada, para reflejar el avance de la reparación.
 
-**Funcionalidad:** Cambiar el estado entre “Recibida”, “En diagnóstico”, “En reparación”, “Lista” y “Entregada”.
-
-**Criterios de aceptación:**
-- Permite seleccionar un estado de la lista definida.
-- Guarda el nuevo estado en la orden correcta.
-- Confirma la actualización o informa si el estado no es válido.
-- Conserva el estado después de cerrar y volver a abrir el programa.
-
-**Restricciones:** La entrevista indica que cada mecánico actualiza las motos asignadas a él. Si se implementan permisos, el mecanismo para identificar al usuario queda por acordar.
-
-### RF08 — Consultar motocicleta por placa · Pendiente de priorizar · Laura
-**Historia:** Como Laura, quiero buscar una motocicleta por su placa, para informar al cliente el estado de su reparación.
-
-**Funcionalidad:** Buscar una moto y mostrar su estado actual.
+**Funcionalidad:** Cambiar entre Recibida, En diagnóstico, En reparación, Lista y Entregada.
 
 **Criterios de aceptación:**
-- Permite ingresar una placa para buscarla.
-- Muestra la motocicleta y su estado actual.
-- Si no encuentra la placa, muestra un mensaje informativo.
-- La consulta no modifica la información guardada.
+- Permite los estados definidos.
+- Guarda el cambio.
+- Informa éxito o error.
+- Impide estados no válidos.
 
-**Restricciones:** Consulta sobre la información guardada por el sistema.
+**Restricciones:** El mecánico actualiza solo las motos asignadas; persistencia JSON.
 
-### RF09 — Consultar historial de servicios · Pendiente de priorizar · Don Hernán
-**Historia:** Como Don Hernán, quiero consultar por placa los servicios anteriores de una motocicleta, para saber qué trabajos se le han realizado.
+### RF08 — Consultar motocicleta por placa
+**Historia:** Como trabajador, quiero buscar una moto por su placa, para conocer el estado de reparación.
 
-**Funcionalidad:** Mostrar las órdenes previas y los trabajos registrados para la motocicleta consultada.
-
-**Criterios de aceptación:**
-- Busca la motocicleta por placa.
-- Muestra las órdenes o servicios anteriores asociados a esa moto.
-- Si no existe historial, informa que no hay registros.
-- No mezcla servicios de otras motocicletas.
-
-**Restricciones:** El historial depende de que las órdenes y trabajos se hayan registrado.
-
-## Épica 3 — Repuestos, mano de obra y cobros
-
-### RF10 — Registrar repuestos utilizados · Pendiente de priorizar · Don Hernán
-**Historia:** Como Don Hernán, quiero registrar los repuestos usados en una orden, para controlar los materiales y sus costos.
-
-**Funcionalidad:** Guardar nombre del repuesto, cantidad y precio unitario asociados a una orden.
+**Funcionalidad:** Consultar por placa y mostrar la moto y su estado actual.
 
 **Criterios de aceptación:**
-- Registra nombre, cantidad y precio por unidad.
-- Calcula el costo del repuesto multiplicando cantidad por precio unitario.
-- Rechaza cantidades menores o iguales a cero y precios negativos.
-- Asocia el repuesto a la orden correcta.
-- Conserva la información registrada.
+- Muestra datos de una placa existente.
+- Informa cuando no hay coincidencia.
+- No modifica información.
 
-**Restricciones:** Los registros se almacenan en JSON y se relacionan con una orden.
+**Restricciones:** Búsqueda local en archivos JSON desde consola.
 
-### RF11 — Registrar mano de obra · Pendiente de priorizar · Don Hernán
-**Historia:** Como Don Hernán, quiero registrar el costo de la mano de obra de una orden, para llevar el control del cobro del servicio.
+### RF09 — Consultar historial de servicios
+**Historia:** Como trabajador, quiero consultar el historial de servicios de una motocicleta, para conocer sus atenciones anteriores.
 
-**Funcionalidad:** Guardar el valor de mano de obra asociado a la orden correspondiente.
+**Funcionalidad:** Mostrar las órdenes y trabajos vinculados a la placa.
 
 **Criterios de aceptación:**
-- Permite registrar el valor de mano de obra.
-- No acepta valores negativos.
-- Asocia el valor con la orden correcta.
-- Informa si el valor ingresado no es válido.
-- Conserva el registro.
+- Lista los servicios asociados.
+- Muestra fechas y motivos disponibles.
+- Informa si aún no hay historial.
 
-**Restricciones:** El costo se guarda con la información de la orden.
+**Restricciones:** Consulta local de datos JSON.
 
-### RF12 — Calcular total del servicio · Pendiente de priorizar · Don Hernán
-**Historia:** Como Don Hernán, quiero que el sistema calcule el total de una orden, para saber cuánto debe pagar el cliente.
+## Épica 3 — Repuestos, mano de obra y costos
 
-**Funcionalidad:** Sumar el costo de los repuestos y la mano de obra de una orden.
+### RF10 — Registrar repuestos utilizados
+**Historia:** Como mecánico, quiero registrar los repuestos usados en una reparación, para incluirlos en el costo del servicio.
 
-**Criterios de aceptación:**
-- Suma la mano de obra y los costos de repuestos de esa orden.
-- Considera cantidad por precio unitario para cada repuesto.
-- No mezcla valores de órdenes diferentes.
-- Si faltan valores, calcula con los registrados, sin inventar importes.
-
-**Restricciones:** El total depende de los registros asociados a la orden.
-
-### RF13 — Consultar cobros de órdenes · Pendiente de priorizar · Don Hernán
-**Historia:** Como Don Hernán, quiero consultar los cobros asociados a las órdenes, para controlar el dinero del taller.
-
-**Funcionalidad:** Mostrar los costos y totales registrados por orden.
+**Funcionalidad:** Asociar repuesto, cantidad y costo a una orden.
 
 **Criterios de aceptación:**
-- Permite consultar los valores asociados a las órdenes.
-- Muestra el total calculado de cada orden.
-- Informa cuando no hay cobros registrados.
-- No mezcla cobros de diferentes órdenes.
+- Guarda repuesto y cantidad.
+- Valida valores obligatorios y costo.
+- Permite consultar lo registrado.
 
-**Restricciones:** Según la entrevista, Don Hernán consulta la información de dinero.
+**Restricciones:** Persistencia JSON; sin base de datos.
+
+### RF11 — Registrar mano de obra
+**Historia:** Como mecánico, quiero registrar trabajos y costos de mano de obra, para documentar el servicio realizado.
+
+**Funcionalidad:** Agregar descripción del trabajo y costo a la orden.
+
+**Criterios de aceptación:**
+- Guarda descripción y valor.
+- Rechaza datos incompletos o costos inválidos.
+- Deja disponible el registro para el cálculo.
+
+**Restricciones:** Datos almacenados en JSON.
+
+### RF12 — Calcular valor total del servicio
+**Historia:** Como Don Hernán, quiero calcular el total de una orden, para conocer cuánto debe pagar el cliente.
+
+**Funcionalidad:** Sumar costos de repuestos y mano de obra.
+
+**Criterios de aceptación:**
+- Suma los conceptos asociados a la orden.
+- Muestra el total.
+- Totaliza cero si no hay conceptos.
+
+**Restricciones:** Cálculo local con valores almacenados en JSON.
 
 ## Épica 4 — Informes y control del taller
 
-### RF14 — Generar informe diario · Pendiente de priorizar · Don Hernán
-**Historia:** Como Don Hernán, quiero consultar un informe diario, para conocer cuántas motos entraron, cuántas se entregaron y cuánto se facturó.
+### RF13 — Generar reportes diarios
+**Historia:** Como Don Hernán, quiero consultar un reporte diario de motos recibidas, entregadas y facturadas, para revisar la actividad del taller.
 
-**Funcionalidad:** Resumir movimientos y facturación de una fecha.
-
-**Criterios de aceptación:**
-- Muestra la cantidad de motos recibidas en la fecha consultada.
-- Muestra la cantidad de motos entregadas en esa fecha.
-- Muestra el total facturado correspondiente a esa fecha.
-- No inventa movimientos cuando no hay registros.
-
-**Restricciones:** Los datos del informe deben corresponder a la fecha consultada.
-
-### RF15 — Identificar motocicletas atrasadas · Pendiente de priorizar · Don Hernán
-**Historia:** Como Don Hernán, quiero identificar las motos que llevan más de tres días en el taller y aún no están listas, para revisar los trabajos pendientes.
-
-**Funcionalidad:** Comparar fecha de ingreso, fecha actual y estado de la motocicleta.
+**Funcionalidad:** Filtrar órdenes por fecha y presentar esos conteos/listados.
 
 **Criterios de aceptación:**
-- Identifica las motos con más de tres días desde el ingreso.
-- Excluye las que estén “Lista” o “Entregada”.
-- Muestra placa y estado actual.
-- Informa cuando no hay motos atrasadas.
+- Incluye registros del día seleccionado.
+- Separa recibidas, entregadas y facturadas.
+- Muestra cuando no hay resultados.
 
-**Restricciones:** El cálculo usa la fecha del sistema y las fechas registradas.
+**Restricciones:** Acceso de Don Hernán; consulta local de JSON.
 
-## Épica 5 — Solicitud de cambio posterior al Sprint 1
+### RF14 — Identificar motocicletas atrasadas
+**Historia:** Como Don Hernán, quiero identificar motos con más de tres días en el taller que aún no están listas, para darles seguimiento.
 
-### RF16 — Mostrar celular cuando la moto esté lista · Pendiente de priorizar · Laura
-**Historia:** Como Laura, quiero ver el celular del cliente cuando su motocicleta quede lista, para avisarle que puede recogerla.
-
-**Funcionalidad:** Al cambiar el estado de la moto a “Lista”, mostrar la placa y el celular del cliente relacionado.
+**Funcionalidad:** Filtrar órdenes con antigüedad mayor a tres días y estado distinto de Lista/Entregada.
 
 **Criterios de aceptación:**
-- Al quedar la motocicleta en estado “Lista”, muestra su placa y el celular de su cliente.
-- Muestra el número perteneciente al cliente asociado a esa motocicleta.
-- Si no hay celular registrado, informa que falta el dato.
-- No muestra el celular de otro cliente.
+- Incluye motos que cumplen ambas condiciones.
+- Excluye las que no.
+- Muestra placa, días y estado.
 
-**Restricciones:** Solicitud recibida al terminar el Sprint 1. Debe incorporarse al Product Backlog mediante refinamiento; el Product Owner y el equipo deciden en qué sprint atenderla.
+**Restricciones:** Cálculo local con fechas guardadas en JSON.
 
+### RF15 — Manejar usuarios y permisos
+**Historia:** Como administrador del taller, quiero controlar el acceso según el cargo, para limitar cada función a quien corresponde.
+
+**Funcionalidad:** Aplicar permisos: Laura registra clientes, motos y órdenes; mecánicos actualizan estados de motos asignadas; Don Hernán controla dinero y reportes.
+
+**Criterios de aceptación:**
+- Permite acciones autorizadas por rol.
+- Bloquea acciones no autorizadas con mensaje claro.
+- Valida usuario/rol antes de ejecutar.
+
+**Restricciones:** Simulación local de usuarios y roles; sin frameworks ni servicios externos.
+
+## Épica 5 — Solicitud para Sprint 2
+
+### RF16 — Mostrar celular del cliente al quedar lista (Sprint 2)
+**Historia:** Como trabajador, quiero consultar el celular del cliente cuando la moto esté lista, para contactarlo para la entrega.
+
+**Funcionalidad:** Mostrar el teléfono asociado a la moto cuando su estado sea Lista.
+
+**Criterios de aceptación:**
+- Muestra celular si la moto está Lista.
+- No lo muestra como aviso de lista en otros estados.
+- Informa si el dato de contacto falta.
+
+**Restricciones:** Dejar para refinamiento/seguimiento en Sprint 2; consulta local en JSON.
