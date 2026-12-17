@@ -1,76 +1,65 @@
-# Proyecto_SCRUM_WilchezDiego_MarinoGeraldin_OrtegaSantiago_ArauzCarlos
-integrantes y roles :
-geraldin Natalia Mariño Sepulveda -> Product Owner
-Carlos Daniel Arauz Sanjuan ->  scrum Master
-Santiago Ortega -> desarrollador
-Diego Mauricio Wilchez Rojas -> desarrollador 
+# MotoRápido — Proyecto académico con Scrum
 
-### Visión del proyecto
+## Equipo y roles
 
-La idea de MotoRápido es crear un programa que ayude a Don Hernán a organizar mejor la información de su taller de motos. Queremos dejar atrás los apuntes en cuadernos y tener todo más ordenado en un solo lugar.
+| Integrante | Rol |
+|---|---|
+| Geraldin Natalia Mariño Sepúlveda | Product Owner |
+| Carlos Daniel Arauz Sanjuán | Scrum Master |
+| Santiago Ortega | Desarrollador |
+| Diego Mauricio Wilchez Rojas | Desarrollador |
 
-Con este programa se podrán registrar los clientes y sus motocicletas, crear órdenes de servicio y consultar cómo va la reparación de una moto usando su placa.
+## Entrega y enlaces principales
 
-Así, Don Hernán y sus trabajadores podrán llevar un mejor control del taller, ahorrar tiempo, evitar confusiones y brindar un mejor servicio a sus clientes.
+- **Video público de sustentación en YouTube:** `[Pegar aquí el enlace cuando el video esté publicado]`
+- **Tablero Kanban:** [Kanban MotoRápido en GitHub Projects](https://github.com/users/CarlosDanielArauzSanjuan/projects/2/views/1)
+- **Documentación completa de historias, funcionalidades y criterios:** [documentacion/FUNCIONALIDADES.md](documentacion/FUNCIONALIDADES.md)
+- **Documentación y tarjetas planificadas para el Sprint 2:** [documentacion/FUNCIONALIDADES_SPRINT2.md](documentacion/FUNCIONALIDADES_SPRINT2.md)
+- **Registro de actas y seguimiento Scrum:** [carpeta Actas](Actas/)
+- **Evidencias y capturas:** [carpeta evidencias](evidencias/)
 
-## Funcionalidades identificadas – MotoRápido
+## Visión del proyecto
 
-El sistema MotoRápido tendrá las siguientes funcionalidades para ayudar a Don Hernán y a sus trabajadores a organizar mejor el taller:
+MotoRápido busca ayudar al taller de Don Hernán a organizar los datos de clientes, motocicletas y órdenes de servicio, consultar el estado de una reparación por placa y llevar el control de los trabajos del taller.
 
-1. **Registrar clientes:** permitir guardar los datos de cada cliente, como nombre, número de cédula y número de celular.
+## Funcionalidades del producto
 
-2. **Registrar motocicletas:** guardar la información de cada moto, incluyendo placa, marca, modelo y kilometraje.
+El alcance identificado contempla registro de clientes y motocicletas, validación de placas, órdenes de servicio, asignación de mecánicos, seguimiento de estados, consultas e historial, repuestos y mano de obra, costos, reportes, permisos y condiciones técnicas como persistencia JSON, uso sin internet y operación por consola.
 
-3. **Validar placas:** comprobar que las placas tengan el formato colombiano correspondiente, por ejemplo ABC12D.
+La definición detallada de las **21 funcionalidades**, sus historias de usuario, criterios de aceptación, restricciones y prioridades está en [documentacion/FUNCIONALIDADES.md](documentacion/FUNCIONALIDADES.md). Las funcionalidades y criterios previstos para Sprint 2 están en [documentacion/FUNCIONALIDADES_SPRINT2.md](documentacion/FUNCIONALIDADES_SPRINT2.md).
 
-4. **Evitar placas repetidas:** impedir que se registre una motocicleta si su placa ya se encuentra guardada en el sistema.
+## Product Backlog
 
-5. **Crear órdenes de servicio:** registrar cada motocicleta que ingresa al taller y el motivo por el cual necesita reparación o mantenimiento.
+Las historias están agrupadas por épicas e incluyen formato de historia de usuario, criterios de aceptación, prioridad y estimación. Consultar [documentacion/FUNCIONALIDADES.md](documentacion/FUNCIONALIDADES.md). El tablero con el estado de las tarjetas está en [GitHub Projects](https://github.com/users/CarlosDanielArauzSanjuan/projects/2/views/1).
 
-6. **Asignar mecánicos:** permitir asignar cada motocicleta a uno de los tres mecánicos del taller.
+## Sprint 1
 
-7. **Actualizar estados de reparación:** permitir cambiar el estado de cada motocicleta según el avance del trabajo:
-   - Recibida.
-   - En diagnóstico.
-   - En reparación.
-   - Lista.
-   - Entregada.
+- **Planificación:** [Acta de Sprint Planning](Actas/ACTA_SPRINT_PLANNING.md).
+- **Daily Standups:** [Acta y registro disponible](Actas/ACTA_DAILY_SCRUM.md).
+- **Impedimentos:** [Registro de impedimentos](Actas/REGISTRO_IMPEDIMENTOS.md).
+- **Sprint Review:** [Acta de Sprint Review](Actas/ACTA_SPRINT_REVIEW.md).
+- **Retrospectiva y métricas:** se presentan en el prólogo del video de sustentación.
 
-8. **Consultar motocicletas por placa:** buscar una moto utilizando su placa para conocer el estado de su reparación.
+### Capturas del tablero durante el Sprint 1
 
-9. **Consultar el historial de servicios:** revisar los trabajos y servicios que se le han realizado anteriormente a cada motocicleta.
+Agregar o confirmar las capturas correspondientes a inicio, mitad y final del Sprint 1. Las imágenes deben estar guardadas en el repositorio.
 
-10. **Registrar repuestos:** guardar los repuestos utilizados durante la reparación de cada motocicleta.
+| Momento | Evidencia |
+|---|---|
+| Inicio | [Captura inicial](evidencias/capturas/tablero-kanban-d1.png) |
+| Mitad | [Captura intermedia](evidencias/capturas/tablero-kanban-2.png) |
+| Final | [Captura final](evidencias/capturas/tablero-kanban-3.png) |
 
-11. **Registrar mano de obra:** registrar los trabajos realizados por los mecánicos y sus respectivos costos.
+### Captura de Daily Standup
 
-12. **Calcular el valor total del servicio:** sumar los costos de los repuestos y la mano de obra para conocer cuánto debe pagar el cliente.
+![Captura del Daily Standup registrado](evidencias/capturas/standup-1.png)
 
-13. **Generar reportes diarios:** mostrar la información de las motocicletas recibidas, entregadas y facturadas durante el día.
+## Refinamiento y planificación del Sprint 2
 
-14. **Identificar motocicletas atrasadas:** mostrar las motos que llevan más de tres días en el taller y todavía no están listas.
+La solicitud de mostrar el celular del cliente cuando la motocicleta esté lista se incorporó al backlog. La planificación y las historias previstas para el Sprint 2 están documentadas en [Acta de Sprint Planning 2](Actas/ACTA_SPRINT_PLANNING_2.md) y [documentacion/FUNCIONALIDADES_SPRINT2.md](documentacion/FUNCIONALIDADES_SPRINT2.md).
 
-15. **Manejar usuarios y permisos:** permitir que cada trabajador tenga acceso únicamente a las funciones que corresponden a su cargo:
-   - Laura puede registrar clientes, motocicletas y órdenes de servicio.
-   - Los mecánicos pueden actualizar los estados de las motocicletas que tienen asignadas.
-   - Don Hernán puede controlar el dinero y consultar los reportes.
+## Transcripción del video
 
-16. **Mostrar el celular del cliente cuando la moto esté lista:** permitir consultar el número de contacto del cliente cuando su motocicleta termine la reparación.
+> Pegar aquí la transcripción completa cuando el video esté grabado y publicado. Incluir el minuto y el nombre de quien habla en cada intervención. La transcripción debe coincidir con el video.
 
-17. **Mostrar mensajes claros:** informar cuando una operación se realice correctamente o cuando ocurra algún error.
 
-18. **Validar los datos ingresados:** comprobar que la información esté completa y sea correcta antes de guardarla.
-
-19. **Guardar información en archivos JSON:** almacenar los datos de clientes, motocicletas y órdenes de servicio en archivos JSON para conservar la información y poder consultarla después.
-
-20. **Funcionar sin conexión a internet:** permitir utilizar el programa sin necesidad de estar conectado a internet.
-
-21. **Funcionar desde la consola:** desarrollar el programa para que los trabajadores puedan utilizarlo mediante un menú de opciones en la terminal, sin necesidad de una interfaz gráfica.
-
-### Condiciones técnicas del proyecto
-
-- Lenguaje de programación: Python.
-- Almacenamiento de información: archivos JSON.
-- Ejecución: consola o terminal.
-- Funcionamiento: sin conexión a internet.
-- No utilizar bases de datos ni frameworks.
